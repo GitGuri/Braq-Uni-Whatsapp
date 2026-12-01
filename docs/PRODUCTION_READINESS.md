@@ -24,12 +24,15 @@ was not used for any test.
 | Frontend contract + E2E | `npm run test:frontend` | 164 / 166 (2 flaky) | **177 / 177** |
 | Frontend build | `npm run dashboard:build` | builds | **builds** |
 
-**Note on the integration count:** the last full run showed 378 / 379. The one failure was a
-time-dependent test (`bot.ux2`, "registration in one message"). It never fixed the clock, so it
-failed whenever the suite ran after 17:00 in South Africa, when the bot correctly adds its
-after-hours notice. The test was fixed and its file re-run (28 / 28). The full integration suite was
-not run again after that one-line test fix. Two previously flaky tests were also stabilised:
-TEST-1 (hold notification timing) and a concurrent first-message race.
+**Note on the integration count:** a time-dependent test (`bot.ux2`, "registration in one
+message") used to fail after 17:00 South African time. It was fixed. A full run on 2026-11-30 passed
+379 / 379. Two previously flaky tests were also stabilised: TEST-1 (hold notification timing) and a
+concurrent first-message race.
+
+**Re-checked on 2026-11-30** after the dependency security updates ([CHANGELOG.md](CHANGELOG.md)):
+the same totals. On a PC with about 8 GB of RAM, run the suites one at a time and close other
+heavy programs. Running them in parallel can crash the throwaway test database with "out of memory",
+which looks like a failing test but isn't one.
 
 ## 2. Acceptance criteria
 

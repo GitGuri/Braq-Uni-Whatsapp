@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-30: Dependency security updates
+
+`npm audit fix` (no `--force`): patch and minor updates only, `package-lock.json` changed and no
+code changed. Known vulnerabilities went from 24 (1 critical, 11 high) to 11 (0 critical, 2 high).
+
+- Fixed: `proxy-addr` (critical, IP spoofing through `TRUST_PROXY`), `axios`, `body-parser`,
+  `express`, `qs`, `multer`, `follow-redirects`, `brace-expansion`, `react-router-dom` 6.30.6 and
+  the `@remix-run/router` package it depends on, `postcss`, `source-map-js`.
+- Not fixed, because each one needs a major-version upgrade that can break working code: `zod` 4,
+  `uuid` 14, `csv-parse` 7, `exceljs`, `vite` 8 (with `esbuild`), and `react-router-dom` 7. Of these,
+  `vite`, `esbuild` and `nodemon` are build and dev tools that don't run in production.
+- Verified after the update: unit 550/550, integration 379/379, black-box 352/352, frontend
+  177/177, and the dashboard builds. The PC was low on memory during the run, so some files crashed
+  with out-of-memory errors. Every file that crashed was re-run on its own and passed.
+
 ## 2026-11-17: Production hardening
 
 This is a security, integrity and reliability pass over the existing system. No feature was removed,
